@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store| Professional Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
+            <span>H Store</span>
+        </div>
+
+        <div class="search-bar">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search 1000+ products...">
+        </div>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" title="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="icon-btn cart-btn" id="cartToggle">
+                <i class="fa-solid fa-shopping-bag"></i>
+                <span id="cartCount" class="badge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+                
+                <div class="control-group">
+                    <label>Price Range</label>
+                    <div class="slider-container">
+                        <div class="slider-track" id="sliderTrack"></div>
+                        <input type="range" id="minRange" min="0" max="5000" value="0" step="10">
+                        <input type="range" id="maxRange" min="0" max="5000" value="5000" step="10">
+                    </div>
+                    
+                    <div class="price-inputs">
+                        <div class="price-field">
+                            <span>$</span>
+                            <input type="number" id="minInput" value="0">
+                        </div>
+                        <div class="separator">-</div>
+                        <div class="price-field">
+                            <span>$</span>
+                            <input type="number" id="maxInput" value="5000">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Sort By</label>
+                    <select id="sortSelect" class="select-input">
+                        <option value="default">Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Categories</h3>
+                <div id="categoryList" class="category-list">
+                    <div class="skeleton-text"></div>
+                    <div class="skeleton-text"></div>
+                    <div class="skeleton-text"></div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="results-header">
+                <h2 id="resultsTitle">All Products</h2>
+                <span id="resultCount" class="text-muted">Loading...</span>
+            </div>
+            
+            <div id="productGrid" class="grid">
+                </div>
+
+            <div id="loadMore" class="load-more-container">
+                <button class="btn btn-outline">Load More Products</button>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-btn" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-block">Checkout</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Item added to cart</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
